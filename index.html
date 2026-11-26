@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Привет, это Ама!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{--radius:30px}
+*{box-sizing:border-box}
+
+body{
+ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:radial-gradient(circle at 15% 8%,rgba(185,105,130,.42),transparent 48%),
+ radial-gradient(circle at 85% 22%,rgba(110,35,62,.22),transparent 52%),
+ radial-gradient(circle at 50% 90%,rgba(210,145,165,.24),transparent 55%),
+ linear-gradient(135deg,#f4e6eb,#ead2dc,#f2e1e7);
+ color:#241018;
+}
+
+@media (prefers-color-scheme: dark){
+body{
+ background:radial-gradient(circle at 18% 0%,rgba(145,65,95,.28),transparent 45%),
+ radial-gradient(circle at 82% 12%,rgba(90,25,48,.25),transparent 50%),
+ radial-gradient(circle at 50% 85%,rgba(170,80,110,.16),transparent 55%),
+ linear-gradient(180deg,#241019,#10070b);
+ color:#fff;
+}
+}
+
+.card{
+width:100%;
+max-width:420px;
+padding:30px 24px 26px;
+border-radius:var(--radius);
+background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.12));
+backdrop-filter:blur(36px) saturate(190%);
+box-shadow:0 60px 120px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55);
+text-align:center;
+}
+
+@media (prefers-color-scheme: dark){
+.card{
+background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04));
+box-shadow:0 60px 120px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+}
+}
+
+h1{margin:0 0 26px;font-size:30px;font-weight:500}
+
+.lang{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-bottom:38px;
+}
+.lang button{
+padding:6px 14px;
+border-radius:999px;
+border:none;
+background:rgba(0,0,0,.08);
+font-size:13px;
+font-weight:300;
+cursor:pointer;
+opacity:.55;
+}
+.lang button.active{opacity:1}
+
+@media (prefers-color-scheme: dark){
+.lang button{background:rgba(255,255,255,.18)}
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+.item a{
+text-decoration:none;
+color:inherit;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.icon{
+ width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+ backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+ box-shadow:0 10px 30px rgba(55,10,28,.20),inset 0 1px 0 rgba(255,255,255,.38);
+ transition:transform .25s,box-shadow .25s;
+}
+.item a:hover .icon{transform:scale(1.06)}
+.phone{background:#7b263f}.vk{background:#87334d}.instagram{background:#98445d}
+.telegram{background:#6d2039}.channel{background:#a05268}.mail{background:#8b3b52}
+.icon img{width:26px;height:26px}
+.vk img{width:30px;height:30px}
+
+
+
+.thanks{
+margin:28px auto 14px;
+}
+.thanks a{
+display:flex;
+gap:10px;
+align-items:center;
+justify-content:center;
+width:100%;
+max-width:320px;
+margin:0 auto;
+padding:14px 0;
+border-radius:999px;
+background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.15));
+backdrop-filter:blur(28px) saturate(180%);
+box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55);
+text-decoration:none;
+color:inherit;
+font-size:18px;
+animation:breath 3.2s ease-in-out infinite;
+}
+
+.thanks svg{width:20px;height:20px;fill:#e53935}
+
+@keyframes breath{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.04)}
+}
+
+.save-contact{
+margin:28px 0 26px;
+font-size:13px;
+opacity:.35;
+}
+
+.save-contact a{
+color:inherit;
+text-decoration:none;
+}
+
+.divider{
+height:1px;
+background:linear-gradient(to right,transparent,rgba(0,0,0,.2),transparent);
+margin:14px 0 16px;
+}
+
+@media (prefers-color-scheme: dark){
+.divider{
+background:linear-gradient(to right,transparent,rgba(255,255,255,.25),transparent);
+}
+}
+
+.footer{font-size:14px;opacity:.8}
+.note{margin-top:6px;font-size:14px;opacity:.7}
+
+.hy-small{font-size:23px}
+
+.emoji{
+position:absolute;
+font-size:24px;
+pointer-events:none;
+z-index:5;
+animation:emojiFloat 2.4s ease-out forwards;
+}
+
+@keyframes emojiFloat{
+0%{opacity:0;transform:translateY(20px) scale(.8)}
+15%{opacity:1}
+100%{opacity:0;transform:translateY(-60px) scale(1.15)}
+}
+
+
+.card.breath-ru{box-shadow:0 0 0 0 rgba(255,200,200,.6)}
+.card.breath-en{box-shadow:0 0 0 0 rgba(200,220,255,.6)}
+.card.breath-hy{box-shadow:0 0 0 0 rgba(255,220,160,.6)}
+
+.phone-modal-backdrop{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  padding:22px;
+  background:rgba(35,12,22,.26);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .22s ease, visibility .22s ease;
+}
+.phone-modal-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+.phone-modal{
+  position:relative; width:min(100%,340px); padding:28px 20px 22px;
+  border-radius:26px; text-align:center; color:inherit;
+  background:linear-gradient(155deg,rgba(255,248,250,.72),rgba(220,180,195,.38));
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:0 28px 70px rgba(65,15,35,.22),inset 0 1px 0 rgba(255,255,255,.62);
+  backdrop-filter:blur(34px) saturate(170%); -webkit-backdrop-filter:blur(34px) saturate(170%);
+  transform:translateY(8px) scale(.98); transition:transform .22s ease;
+}
+.phone-modal-backdrop.open .phone-modal{transform:translateY(0) scale(1)}
+.phone-modal h2{font-size:20px;font-weight:500;margin:4px 22px 20px}
+.modal-close{
+  position:absolute;right:12px;top:10px;width:32px;height:32px;
+  border:0;border-radius:50%;background:rgba(100,35,60,.10);
+  color:inherit;font-size:23px;line-height:1;cursor:pointer;
+}
+.phone-option{
+  display:flex;flex-direction:column;gap:5px;align-items:center;
+  padding:15px 12px;margin:10px 0;border-radius:18px;
+  text-decoration:none;color:inherit;
+  background:rgba(255,255,255,.28);
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42);
+  transition:transform .15s ease,background .15s ease;
+}
+.phone-option:active{transform:scale(.98);background:rgba(255,255,255,.42)}
+.phone-option-label{font-size:15px;opacity:.82}
+.phone-number{display:none}
+@media(prefers-color-scheme:dark){
+  .phone-modal-backdrop{background:rgba(4,2,4,.48)}
+  .phone-modal{
+    background:linear-gradient(155deg,rgba(130,65,88,.34),rgba(40,18,28,.68));
+    border-color:rgba(255,230,240,.16);
+    box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.20);
+  }
+  .phone-option{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.10)}
+  .phone-option:active{background:rgba(255,255,255,.12)}
+  .modal-close{background:rgba(255,255,255,.10)}
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h1 id="title">Привет, это Ама!</h1>
+
+<div class="lang">
+<button id="ruBtn" class="active" onclick="setLang('ru')">РУС</button>
+<button id="enBtn" onclick="setLang('en')">ENG</button>
+<button id="hyBtn" onclick="setLang('hy')">ՀԱՅ</button>
+</div>
+
+<div class="grid">
+
+<div class="item"><a href="#" id="phoneTrigger" aria-haspopup="dialog" aria-controls="phoneModal"><div class="icon phone"><img src="icons/phone.svg"></div><span data-ru="Позвонить" data-en="Call" data-hy="Զանգել">Позвонить</span></a></div>
+<div class="item"><a href="https://vk.com/amakalipsis"><div class="icon vk"><img src="icons/vk.svg"></div><span data-ru="ВКонтакте" data-en="VK" data-hy="VK-ի էջը">ВКонтакте</span></a></div>
+<div class="item"><a href="https://instagram.com/amakalipsis"><div class="icon instagram"><img src="icons/instagram.svg"></div><span id="instaLabel">Instagram*</span></a></div>
+<div class="item"><a href="https://t.me/amakalipsis"><div class="icon telegram"><img src="icons/telegram.svg"></div><span data-ru="Телеграм" data-en="Telegram" data-hy="Տելեգրամ">Телеграм</span></a></div>
+<div class="item"><a href="https://t.me/invencia"><div class="icon channel"><img src="icons/channel.svg"></div><span data-ru="Мой канал" data-en="My channel" data-hy="Իմ ալիքը">Мой канал</span></a></div>
+<div class="item"><a href="mailto:amastyle@amakalipsis.ru"><div class="icon mail"><img src="icons/mail.svg"></div><span data-ru="Почта" data-en="Email" data-hy="Փոստ">Почта</span></a></div>
+
+</div>
+
+<div class="thanks">
+<a href="https://tips.yandex.ru/guest/payment/0667430">
+<svg viewBox="0 0 24 24"><path d="M12 21s-7.3-4.4-9.7-8.5C-0.1 8.4 2.3 4 6.5 4c2 0 3.4 1.2 4.5 2.7C12.1 5.2 13.5 4 15.5 4 19.7 4 22.1 8.4 21.7 12.5 19.3 16.6 12 21 12 21z"/></svg>
+<span data-ru="Сказать спасибо" data-en="Say thanks" data-hy="Շնորհակալություն ասել">Сказать спасибо</span>
+</a>
+</div>
+
+<div class="save-contact">
+<a href="amakalipsis.vcf" download
+data-ru="сохранить контакты"
+data-en="save contact"
+data-hy="պահպանել կոնտակտը">сохранить контакты</a>
+</div>
+
+<div class="divider"></div>
+
+<div class="footer">
+<div id="instaNote">* Заблокирован на территории РФ</div>
+<div class="note" id="note"
+data-ru="В других сервисах меня можно найти по нику amakalipsis, не ищите меня в WhatsApp и Viber — там меня точно нет!"
+data-en="You can find me on other services under the nickname amakalipsis. Please don’t look for me on WhatsApp or Viber — I’m definitely not there."
+data-hy="Այլ ծառայություններում ինձ կարող եք գտնել amakalipsis մականունով։ Խնդրում եմ մի փնտրեք ինձ WhatsApp-ում և Viber-ում — այնտեղ ես հաստատ չկամ։">
+</div>
+</div>
+
+</div>
+
+<div class="phone-modal-backdrop" id="phoneModal" aria-hidden="true">
+  <section class="phone-modal" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+    <button class="modal-close" id="phoneModalClose" aria-label="Close">×</button>
+    <h2 id="phoneModalTitle" data-ru="Выберите номер" data-en="Choose a number" data-hy="Ընտրեք համարը">Выберите номер</h2>
+    <a class="phone-option" href="tel:+79992557949">
+      <span class="phone-option-label" data-ru="Основной" data-en="Primary" data-hy="Հիմնական">Основной</span>
+      <span class="phone-number">+7 999 255-79-49</span>
+    </a>
+    <a class="phone-option" href="tel:+79991480013">
+      <span class="phone-option-label" data-ru="Если не ответил" data-en="If no answer" data-hy="Եթե չպատասխանեմ">Если не ответил</span>
+      <span class="phone-number">+7 999 148-00-13</span>
+    </a>
+  </section>
+</div>
+<script>
+function setLang(l){
+localStorage.setItem('lang',l);
+document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));
+document.getElementById(l+'Btn').classList.add('active');
+document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.dataset[l]);
+
+const title=document.getElementById('title');
+title.classList.remove('hy-small');
+const titles={ru:"Привет, это Ама!",en:"Hi, this is Ama!",hy:"Բարև, ես Արմենն եմ:"};
+title.textContent=titles[l];
+if(l==='hy') title.classList.add('hy-small');
+
+const insta=document.getElementById('instaLabel');
+const note=document.getElementById('instaNote');
+if(l==='ru'){insta.textContent="Instagram*";note.style.display="block";}
+else{insta.textContent="Instagram";note.style.display="none";}
+}
+setLang(localStorage.getItem('lang')||'ru');
+
+const title = document.getElementById('title');
+const card = document.querySelector('.card');
+
+const emojis = ["👋","✨","😊","🌈","🫶","💫","🙌","🌟","❤️","💖","🌸","🌼","🌺","🐱","🐈"];
+
+function spawnEmojis(){
+  const rect = card.getBoundingClientRect();
+  for(let i=0;i<22;i++){
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = (Math.random()*(rect.width-20)) + 'px';
+    e.style.top  = (Math.random()*(rect.height-20)) + 'px';
+    card.appendChild(e);
+    setTimeout(()=>e.remove(),2400);
+  }
+}
+
+// desktop
+title.addEventListener('dblclick', spawnEmojis);
+
+// mobile – reliable double tap
+let lastTap = 0;
+title.addEventListener('touchstart', () => {
+  const now = Date.now();
+  if(now - lastTap < 350){
+    spawnEmojis();
+  }
+  lastTap = now;
+});
+
+
+// language button easter eggs
+const ruBtn = document.getElementById('ruBtn');
+const enBtn = document.getElementById('enBtn');
+
+function spawnLangEmojis(list){
+  const card = document.querySelector('.card');
+  const rect = card.getBoundingClientRect();
+  for(let i=0;i<16;i++){
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.textContent = list[Math.floor(Math.random()*list.length)];
+    e.style.left = (Math.random()*(rect.width-24))+'px';
+    e.style.top  = (Math.random()*(rect.height-24))+'px';
+    card.appendChild(e);
+    setTimeout(()=>e.remove(),2200);
+  }
+}
+
+ruBtn.addEventListener('click', ()=>spawnLangEmojis(["🪆","🪆","🪆","🌸"]));
+enBtn.addEventListener('click', ()=>spawnLangEmojis(["🍔","🍟","🥤"]));
+
+
+const hyBtn = document.getElementById('hyBtn');
+hyBtn.addEventListener('click', ()=>spawnLangEmojis(["🍑","🍑","⛰️","🏔️"]));
+
+
+// subtle vibration
+function vibe(pattern){
+  if(navigator.vibrate) navigator.vibrate(pattern);
+}
+
+// card breath
+function cardBreath(cls){
+  const card=document.querySelector('.card');
+  card.classList.add(cls);
+  setTimeout(()=>card.classList.remove(cls),400);
+}
+
+// hook language buttons
+ruBtn.addEventListener('click',()=>{
+  vibe(15);
+  cardBreath('breath-ru');
+});
+
+enBtn.addEventListener('click',()=>{
+  vibe([8,5,8]);
+  cardBreath('breath-en');
+});
+
+hyBtn.addEventListener('click',()=>{
+  vibe(25);
+  cardBreath('breath-hy');
+});
+
+
+// Phone chooser modal
+const phoneTrigger=document.getElementById('phoneTrigger');
+const phoneModal=document.getElementById('phoneModal');
+const phoneModalClose=document.getElementById('phoneModalClose');
+function openPhoneModal(){phoneModal.classList.add('open');phoneModal.setAttribute('aria-hidden','false');phoneModalClose.focus();}
+function closePhoneModal(){phoneModal.classList.remove('open');phoneModal.setAttribute('aria-hidden','true');phoneTrigger.focus();}
+phoneTrigger.addEventListener('click',e=>{e.preventDefault();openPhoneModal();});
+phoneModalClose.addEventListener('click',closePhoneModal);
+phoneModal.addEventListener('click',e=>{if(e.target===phoneModal)closePhoneModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phoneModal.classList.contains('open'))closePhoneModal();});
+
+</script>
+
+</body>
+</html>
